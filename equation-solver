@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Equation Solver</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      font-size: 16px;
+      margin: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #ff7e5f;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e96b50;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Equation Solver</h2>
+  <p>Example: x + 4 = 7</p>
+
+  <input type="text" id="equation" placeholder="Enter equation">
+  <br>
+
+  <button onclick="solve()">Solve</button>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+function solve() {
+  let eq = document.getElementById("equation").value;
+
+  try {
+    let parts = eq.split("=");
+    let left = parts[0].replace("x", "");
+    let right = eval(parts[1]);
+
+    let x;
+
+    if (left.includes("+")) {
+      let num = parseFloat(left.split("+")[1]);
+      x = right - num;
+    } else if (left.includes("-")) {
+      let num = parseFloat(left.split("-")[1]);
+      x = right + num;
+    }
+
+    document.getElementById("result").innerText = "x = " + x;
+  } catch {
+    document.getElementById("result").innerText = "Invalid equation";
+  }
+}
+</script>
+
+</body>
+</html>
